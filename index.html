@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invoice Generator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Invoice Generator</h1>
+        <p>Create, customize, and download professional invoices</p>
+      </header>
+
+      <div class="invoice-form">
+        <!-- Invoice Header Section -->
+        <div class="invoice-header">
+          <div class="invoice-details">
+            <h2>Invoice Details</h2>
+            <div class="form-group">
+              <label for="invoiceNo">Invoice No.</label>
+              <input type="text" id="invoiceNo" value="INV-2023-001" />
+            </div>
+            <div class="form-group">
+              <label for="invoiceDate">Invoice Date</label>
+              <input type="date" id="invoiceDate" />
+            </div>
+            <div class="form-group">
+              <label for="currency">Currency</label>
+              <select id="currency">
+                <option value="INR">₹ - Indian Rupee (INR)</option>
+                <option value="USD">$ - US Dollar (USD)</option>
+                <option value="EUR">€ - Euro (EUR)</option>
+                <option value="GBP">£ - British Pound (GBP)</option>
+                <option value="JPY">¥ - Japanese Yen (JPY)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="seller-info">
+            <h2>From</h2>
+            <div class="form-group">
+              <label for="sellerName">Your Name/Business</label>
+              <input
+                type="text"
+                id="sellerName"
+                placeholder="Your Name or Business Name"
+              />
+            </div>
+            <div class="form-group">
+              <label for="sellerProfession">Profession/Business Type</label>
+              <input
+                type="text"
+                id="sellerProfession"
+                placeholder="Web Developer, Consultant, etc."
+              />
+            </div>
+            <div class="form-group">
+              <label for="sellerEmail">Email</label>
+              <input
+                type="email"
+                id="sellerEmail"
+                placeholder="your.email@example.com"
+              />
+            </div>
+          </div>
+
+          <div class="client-info">
+            <h2>Bill To</h2>
+            <div class="form-group">
+              <label for="clientName">Client Name</label>
+              <input
+                type="text"
+                id="clientName"
+                placeholder="Client Name or Business"
+              />
+            </div>
+            <div class="form-group">
+              <label for="clientAddress">Address</label>
+              <textarea
+                id="clientAddress"
+                placeholder="Client's Address"
+                rows="2"
+              ></textarea>
+            </div>
+            <div class="form-group">
+              <label for="clientEmail">Email</label>
+              <input
+                type="email"
+                id="clientEmail"
+                placeholder="client.email@example.com"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Invoice Items Section -->
+        <div class="invoice-items">
+          <h2>Invoice Items</h2>
+          <div class="table-responsive">
+            <table id="itemsTable">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Description</th>
+                  <th>Qty</th>
+                  <th>Unit Price</th>
+                  <th>Total</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Items will be added here dynamically -->
+              </tbody>
+            </table>
+          </div>
+          <button id="addItemBtn" class="btn-outline">+ Add Item</button>
+        </div>
+
+        <!-- Invoice Summary Section -->
+        <div class="invoice-summary">
+          <div class="notes-terms">
+            <h2>Notes & Terms</h2>
+            <div class="form-group">
+              <label for="notes">Notes</label>
+              <textarea
+                id="notes"
+                rows="3"
+                placeholder="Payment notes or additional information"
+              >
+ Thank you for your business!</textarea
+              >
+            </div>
+            <div class="form-group">
+              <div class="checkbox-group">
+                <input type="checkbox" id="termsConditions" />
+                <label for="termsConditions"
+                  >I agree to the
+                  <a href="#" id="termsLink">Terms and Conditions</a></label
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="summary-calculation">
+            <h2>Summary</h2>
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="subtotal">₹0.00</span>
+            </div>
+            <div class="summary-row">
+              <span>CGST (9%)</span>
+              <span id="cgst">₹0.00</span>
+            </div>
+            <div class="summary-row">
+              <span>SGST (9%)</span>
+              <span id="sgst">₹0.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Discount</span>
+              <div class="discount-container">
+                <input type="number" id="discount" value="0" min="0" />
+                <select id="discountType">
+                  <option value="percentage">%</option>
+                  <option value="amount">₹</option>
+                </select>
+              </div>
+            </div>
+            <div class="summary-row total">
+              <span>Total Amount</span>
+              <span id="totalAmount">₹0.00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+          <div class="info-message">
+            <span>Fill all required fields before downloading</span>
+          </div>
+          <div class="buttons">
+            <button id="previewBtn" class="btn-outline">Preview</button>
+            <button id="downloadBtn" class="btn-primary">Download PDF</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Load jsPDF library for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
+
+    <!-- Load app script -->
+    <script src="scripts.js"></script>
+  </body>
+</html>
